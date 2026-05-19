@@ -23,13 +23,23 @@ interface Layout {
   'modules-right': string[];
 }
 
+export type BarStyle = 'solid' | 'floating';
+
 export interface Theme {
   backgroundColor: string;
   textColor: string;
   accentColor: string;
-  borderRadius: string;
+  radiusTopLeft: number;
+  radiusTopRight: number;
+  radiusBottomRight: number;
+  radiusBottomLeft: number;
   modulePadding: string;
   margin: string;
+  barStyle: BarStyle;
+  shadowColor: string;
+  shadowSpread: number;
+  borderWidth: number;
+  borderColor: string;
   batteryWarningColor?: string;
   batteryCriticalColor?: string;
 }
@@ -74,9 +84,17 @@ const defaultTheme: Theme = {
   backgroundColor: '#1e1e2e',
   textColor: '#cdd6f4',
   accentColor: '#89b4fa',
-  borderRadius: '8px',
+  radiusTopLeft: 8,
+  radiusTopRight: 8,
+  radiusBottomRight: 8,
+  radiusBottomLeft: 8,
   modulePadding: '0 10px',
   margin: '5px 10px',
+  barStyle: 'solid',
+  shadowColor: '#89b4fa',
+  shadowSpread: 8,
+  borderWidth: 0,
+  borderColor: '#89b4fa',
   batteryWarningColor: '#f9e2af',
   batteryCriticalColor: '#f38ba8',
 };

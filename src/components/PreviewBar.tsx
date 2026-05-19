@@ -69,8 +69,16 @@ function renderModule(key: string): React.ReactNode {
   }
 
   if (key === 'battery') {
+    const theme = useWaybarStore.getState().theme;
+    const batteryMod = useWaybarStore.getState().modules['battery'];
+    const states = batteryMod?.states ?? {};
     return (
-      <div className="flex items-center gap-1 text-xs font-mono">
+      <div
+        className="flex items-center gap-1 text-xs font-mono rounded px-1"
+        style={{
+          backgroundColor: states.critical !== undefined ? `${theme.batteryCriticalColor}22` : 'transparent',
+        }}
+      >
         <BatteryFull size={12} />
         <span>87%</span>
       </div>
@@ -102,19 +110,40 @@ function renderModule(key: string): React.ReactNode {
   );
 }
 
+function buildShadowStyle(theme: ReturnType<typeof useWaybarStore.getState>['theme']): string {
+  if (theme.shadowSpread <= 0) return 'none';
+  const spread = theme.shadowSpread;
+  const color = theme.shadowColor;
+  return `0 0 ${spread}px ${Math.max(0, spread - 4)}px ${color}66`;
+}
+
 export default function PreviewBar() {
   const layout = useWaybarStore((s) => s.layout);
   const theme = useWaybarStore((s) => s.theme);
 
-  const left = layout['modules-left'];
-  const center = layout['modules-center'];
-  const right = layout['modules-right'];
+  const isFloating = theme.barStyle === 'floating';
+
+  const borderRadiusStyle = `${theme.radiusTopLeft}px ${theme.radiusTopRight}px ${theme.radiusBottomRight}px ${theme.radiusBottomLeft}px`;
+  const borderStyle = theme.borderWidth > 0
+    ? `${theme.borderWidth}px solid ${theme.borderColor}`
+    : undefined;
+  const shadowStyle = buildShadowStyle(theme);
+
+  const zoneStyle = isFloating
+    ? {
+        backgroundColor: theme.backgroundColor,
+        borderRadius: borderRadiusStyle,
+        boxShadow: shadowStyle,
+        border: borderStyle,
+        padding: `0 ${Math.max(6, layout.spacing * 2)}px`,
+        minHeight: `${layout.height}px`,
+        display: 'flex' as const,
+        alignItems: 'center' as const,
+      }
+    : {};
 
   const zone = (items: string[]) => (
-    <div
-      className="flex items-center gap-1"
-      style={{ gap: `${layout.spacing * 2}px` }}
-    >
+    <div className="flex items-center" style={{ gap: `${layout.spacing * 2}px` }}>
       {items.map((key) => (
         <div key={key} style={{ padding: theme.modulePadding }}>
           {renderModule(key)}
@@ -139,33 +168,52 @@ export default function PreviewBar() {
         </div>
       </div>
 
-      {/* Waybar strip */}
-      <div
-        className="relative z-10 mt-2 flex items-center w-[90%] max-w-5xl"
-        style={{
-          height: `${layout.height}px`,
-          backgroundColor: theme.backgroundColor,
-          borderRadius: theme.borderRadius,
-          margin: theme.margin,
-          color: theme.textColor,
-          padding: `0 ${layout.spacing * 2}px`,
-        }}
-      >
-        {/* Left */}
-        <div className="flex items-center flex-1 justify-start">
-          {zone(left)}
+      {isFloating ? (
+        /* Floating islands: each zone is its own pill */
+        <div
+          className="relative z-10 mt-2 flex items-center justify-center w-[90%] max-w-5xl"
+          style={{
+            gap: `${layout.spacing * 3}px`,
+            margin: theme.margin,
+            color: theme.textColor,
+          }}
+        >
+          <div style={zoneStyle} className="flex-1 justify-start">
+            {zone(layout['modules-left'])}
+          </div>
+          <div style={zoneStyle} className="flex-1 justify-center">
+            {zone(layout['modules-center'])}
+          </div>
+          <div style={zoneStyle} className="flex-1 justify-end">
+            {zone(layout['modules-right'])}
+          </div>
         </div>
-
-        {/* Center */}
-        <div className="flex items-center flex-1 justify-center">
-          {zone(center)}
+      ) : (
+        /* Solid bar: single strip */
+        <div
+          className="relative z-10 mt-2 flex items-center w-[90%] max-w-5xl"
+          style={{
+            height: `${layout.height}px`,
+            backgroundColor: theme.backgroundColor,
+            borderRadius: borderRadiusStyle,
+            boxShadow: shadowStyle,
+            border: borderStyle,
+            margin: theme.margin,
+            color: theme.textColor,
+            padding: `0 ${layout.spacing * 2}px`,
+          }}
+        >
+          <div className="flex items-center flex-1 justify-start">
+            {zone(layout['modules-left'])}
+          </div>
+          <div className="flex items-center flex-1 justify-center">
+            {zone(layout['modules-center'])}
+          </div>
+          <div className="flex items-center flex-1 justify-end">
+            {zone(layout['modules-right'])}
+          </div>
         </div>
-
-        {/* Right */}
-        <div className="flex items-center flex-1 justify-end">
-          {zone(right)}
-        </div>
-      </div>
+      )}
     </div>
   );
 }
