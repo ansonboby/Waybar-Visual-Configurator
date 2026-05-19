@@ -1,11 +1,15 @@
+import { useState } from 'react';
 import { DndContext, type DragEndEvent, PointerSensor, useSensor, useSensors } from '@dnd-kit/core';
 import { useWaybarStore, type Zone } from './store/useWaybarStore';
 import PreviewBar from './components/PreviewBar';
 import Palette from './components/Palette';
 import Builder from './components/Builder';
 import Inspector from './components/Inspector';
+import ExportModal from './components/ExportModal';
+import { Download } from 'lucide-react';
 
 function App() {
+  const [showExport, setShowExport] = useState(false);
   const addModule = useWaybarStore((s) => s.addModule);
   const moveModule = useWaybarStore((s) => s.moveModule);
 
@@ -86,11 +90,20 @@ function App() {
           </div>
 
           {/* Right Panel — Inspector (25%) */}
-          <div className="w-1/4 border-l border-[#313244] p-4 overflow-y-auto">
+          <div className="w-1/4 border-l border-[#313244] p-4 overflow-y-auto flex flex-col">
             <Inspector />
+            <button
+              onClick={() => setShowExport(true)}
+              className="mt-auto flex items-center justify-center gap-2 w-full px-3 py-2 rounded-lg text-xs font-semibold bg-[#89b4fa] text-[#1e1e2e] hover:bg-[#74c7ec] transition-colors shrink-0"
+            >
+              <Download size={14} />
+              Export Config
+            </button>
           </div>
         </div>
       </div>
+
+      {showExport && <ExportModal onClose={() => setShowExport(false)} />}
     </DndContext>
   );
 }
