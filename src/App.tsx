@@ -3,6 +3,7 @@ import { useWaybarStore, type Zone } from './store/useWaybarStore';
 import PreviewBar from './components/PreviewBar';
 import Palette from './components/Palette';
 import Builder from './components/Builder';
+import Inspector from './components/Inspector';
 
 function App() {
   const addModule = useWaybarStore((s) => s.addModule);
@@ -86,9 +87,7 @@ function App() {
 
           {/* Right Panel — Inspector (25%) */}
           <div className="w-1/4 border-l border-[#313244] p-4 overflow-y-auto">
-            <h2 className="text-sm font-semibold uppercase tracking-wider text-[#6c7086] mb-4">
-              Inspector
-            </h2>
+            <Inspector />
           </div>
         </div>
       </div>

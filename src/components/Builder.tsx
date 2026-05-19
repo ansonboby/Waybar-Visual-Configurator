@@ -36,6 +36,10 @@ interface SortableModuleProps {
 }
 
 function SortableModule({ id, zone, onRemove }: SortableModuleProps) {
+  const selectedModule = useWaybarStore((s) => s.selectedModule);
+  const setSelectedModule = useWaybarStore((s) => s.setSelectedModule);
+  const isSelected = selectedModule === id;
+
   const {
     attributes,
     listeners,
@@ -61,10 +65,16 @@ function SortableModule({ id, zone, onRemove }: SortableModuleProps) {
       style={style}
       {...attributes}
       {...listeners}
+      onClick={(e) => {
+        e.stopPropagation();
+        setSelectedModule(isSelected ? null : id);
+      }}
       className={`group flex items-center gap-1.5 px-2 py-1 rounded-md text-xs font-mono cursor-grab active:cursor-grabbing select-none whitespace-nowrap transition-colors ${
         isDragging
           ? 'opacity-40 ring-2 ring-[#89b4fa] z-50'
-          : 'bg-[#313244] hover:bg-[#3a3a4e]'
+          : isSelected
+            ? 'bg-[#45475a] ring-2 ring-[#89b4fa]'
+            : 'bg-[#313244] hover:bg-[#3a3a4e]'
       }`}
     >
       <span className="text-[#89b4fa] shrink-0">{moduleIcons[id] ?? null}</span>

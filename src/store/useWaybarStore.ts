@@ -2,7 +2,7 @@ import { create } from 'zustand';
 
 export type Zone = 'modules-left' | 'modules-center' | 'modules-right';
 
-interface ModuleConfig {
+export interface ModuleConfig {
   format?: string;
   'tooltip-format'?: string;
   'format-icons'?: string[];
@@ -19,7 +19,7 @@ interface Layout {
   'modules-right': string[];
 }
 
-interface Theme {
+export interface Theme {
   backgroundColor: string;
   textColor: string;
   accentColor: string;
@@ -32,9 +32,13 @@ interface WaybarState {
   layout: Layout;
   modules: Record<string, ModuleConfig>;
   theme: Theme;
+  selectedModule: string | null;
   addModule: (moduleKey: string, zone: Zone) => void;
   removeModule: (moduleKey: string, zone: Zone) => void;
   moveModule: (moduleKey: string, fromZone: Zone, toZone: Zone, toIndex: number) => void;
+  setSelectedModule: (moduleId: string | null) => void;
+  updateThemeProperty: <K extends keyof Theme>(key: K, value: Theme[K]) => void;
+  updateModuleProperty: (moduleId: string, key: string, value: unknown) => void;
 }
 
 const defaultModules: Record<string, ModuleConfig> = {
@@ -71,6 +75,7 @@ export const useWaybarStore = create<WaybarState>((set) => ({
   layout: { ...defaultLayout, 'modules-left': [...defaultLayout['modules-left']], 'modules-center': [...defaultLayout['modules-center']], 'modules-right': [...defaultLayout['modules-right']] },
   modules: { ...defaultModules },
   theme: { ...defaultTheme },
+  selectedModule: null,
 
   addModule: (moduleKey, zone) =>
     set((state) => ({
@@ -113,6 +118,26 @@ export const useWaybarStore = create<WaybarState>((set) => ({
           ...state.layout,
           [fromZone]: source,
           [toZone]: target,
+        },
+      };
+    }),
+
+  setSelectedModule: (moduleId) =>
+    set({ selectedModule: moduleId }),
+
+  updateThemeProperty: (key, value) =>
+    set((state) => ({
+      theme: { ...state.theme, [key]: value },
+    })),
+
+  updateModuleProperty: (moduleId, key, value) =>
+    set((state) => {
+      const mod = state.modules[moduleId];
+      if (!mod) return state;
+      return {
+        modules: {
+          ...state.modules,
+          [moduleId]: { ...mod, [key]: value },
         },
       };
     }),
