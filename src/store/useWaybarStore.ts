@@ -1,5 +1,7 @@
 import { create } from 'zustand';
 
+export type Zone = 'modules-left' | 'modules-center' | 'modules-right';
+
 interface ModuleConfig {
   format?: string;
   'tooltip-format'?: string;
@@ -30,6 +32,9 @@ interface WaybarState {
   layout: Layout;
   modules: Record<string, ModuleConfig>;
   theme: Theme;
+  addModule: (moduleKey: string, zone: Zone) => void;
+  removeModule: (moduleKey: string, zone: Zone) => void;
+  moveModule: (moduleKey: string, fromZone: Zone, toZone: Zone, toIndex: number) => void;
 }
 
 const defaultModules: Record<string, ModuleConfig> = {
@@ -62,8 +67,53 @@ const defaultTheme: Theme = {
   margin: '5px 10px',
 };
 
-export const useWaybarStore = create<WaybarState>(() => ({
-  layout: defaultLayout,
-  modules: defaultModules,
-  theme: defaultTheme,
+export const useWaybarStore = create<WaybarState>((set) => ({
+  layout: { ...defaultLayout, 'modules-left': [...defaultLayout['modules-left']], 'modules-center': [...defaultLayout['modules-center']], 'modules-right': [...defaultLayout['modules-right']] },
+  modules: { ...defaultModules },
+  theme: { ...defaultTheme },
+
+  addModule: (moduleKey, zone) =>
+    set((state) => ({
+      layout: {
+        ...state.layout,
+        [zone]: [...state.layout[zone], moduleKey],
+      },
+    })),
+
+  removeModule: (moduleKey, zone) =>
+    set((state) => ({
+      layout: {
+        ...state.layout,
+        [zone]: state.layout[zone].filter((k) => k !== moduleKey),
+      },
+    })),
+
+  moveModule: (moduleKey, fromZone, toZone, toIndex) =>
+    set((state) => {
+      const source = [...state.layout[fromZone]];
+      const idx = source.indexOf(moduleKey);
+      if (idx === -1) return state;
+      source.splice(idx, 1);
+
+      const target = fromZone === toZone ? source : [...state.layout[toZone]];
+      const insertAt = Math.min(toIndex, target.length);
+      target.splice(insertAt, 0, moduleKey);
+
+      if (fromZone === toZone) {
+        return {
+          layout: {
+            ...state.layout,
+            [fromZone]: target,
+          },
+        };
+      }
+
+      return {
+        layout: {
+          ...state.layout,
+          [fromZone]: source,
+          [toZone]: target,
+        },
+      };
+    }),
 }));
