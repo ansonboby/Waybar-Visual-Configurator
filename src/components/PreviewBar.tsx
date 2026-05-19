@@ -118,7 +118,7 @@ export default function PreviewBar() {
       style={{ height: '20%' }}
     >
       {/* Fake desktop wallpaper */}
-      <div className="absolute inset-0 bg-gradient-to-br from-[#11111b] via-[#1e1e2e] to-[#181825]" />
+      <div className="absolute inset-0 bg-gradient-to-br from-[#0a0a10] via-[#0f0f15] to-[#0d0d12]" />
 
       {/* Desktop content hint */}
       <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none">

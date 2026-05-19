@@ -47,14 +47,14 @@ function DraggableModule({ item }: { item: PaletteItem }) {
       ref={setNodeRef}
       {...listeners}
       {...attributes}
-      className={`flex items-center gap-2.5 px-3 py-2 rounded-lg cursor-grab active:cursor-grabbing text-xs font-medium transition-colors ${
+      className={`flex items-center gap-3 px-3 py-2.5 rounded-lg cursor-grab active:cursor-grabbing text-xs font-medium transition-all duration-150 shadow-sm ${
         isDragging
-          ? 'opacity-40 ring-2 ring-[#89b4fa]'
-          : 'hover:bg-[#313244] bg-[#25252f]'
+          ? 'opacity-40 ring-2 ring-[#89b4fa] shadow-lg shadow-[#89b4fa]/10'
+          : 'bg-[#23232f] hover:bg-[#2d2d3d] hover:-translate-y-0.5 hover:shadow-md border border-white/[0.06]'
       }`}
     >
-      <span className="text-[#89b4fa]">{item.icon}</span>
-      <span>{item.label}</span>
+      <span className="text-[#89b4fa] flex items-center justify-center w-4 h-4">{item.icon}</span>
+      <span className="leading-none mt-px">{item.label}</span>
     </div>
   );
 }

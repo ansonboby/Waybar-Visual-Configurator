@@ -69,22 +69,22 @@ function SortableModule({ id, zone, onRemove }: SortableModuleProps) {
         e.stopPropagation();
         setSelectedModule(isSelected ? null : id);
       }}
-      className={`group flex items-center gap-1.5 px-2 py-1 rounded-md text-xs font-mono cursor-grab active:cursor-grabbing select-none whitespace-nowrap transition-colors ${
+      className={`group flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs font-mono cursor-grab active:cursor-grabbing select-none whitespace-nowrap transition-all duration-150 shadow-sm border ${
         isDragging
-          ? 'opacity-40 ring-2 ring-[#89b4fa] z-50'
+          ? 'opacity-40 ring-2 ring-[#89b4fa] z-50 shadow-lg shadow-[#89b4fa]/10 border-[#89b4fa]/30'
           : isSelected
-            ? 'bg-[#45475a] ring-2 ring-[#89b4fa]'
-            : 'bg-[#313244] hover:bg-[#3a3a4e]'
+            ? 'bg-[#2d2d3d] ring-2 ring-[#89b4fa] border-[#89b4fa]/40 shadow-md'
+            : 'bg-[#23232f] hover:bg-[#2d2d3d] hover:-translate-y-0.5 hover:shadow-md border-white/[0.06]'
       }`}
     >
-      <span className="text-[#89b4fa] shrink-0">{moduleIcons[id] ?? null}</span>
-      <span className="truncate max-w-[100px]">{label}</span>
+      <span className="text-[#89b4fa] shrink-0 flex items-center justify-center">{moduleIcons[id] ?? null}</span>
+      <span className="truncate max-w-[100px] leading-none mt-px">{label}</span>
       <button
         onClick={(e) => {
           e.stopPropagation();
           onRemove();
         }}
-        className="shrink-0 opacity-0 group-hover:opacity-100 hover:text-[#f38ba8] transition-opacity ml-0.5"
+        className="shrink-0 opacity-0 group-hover:opacity-100 hover:text-[#f38ba8] transition-opacity ml-1"
       >
         <X size={10} />
       </button>
@@ -119,10 +119,10 @@ function DropZone({ zone }: DropZoneProps) {
       <SortableContext items={items} strategy={horizontalListSortingStrategy}>
         <div
           ref={setNodeRef}
-          className={`flex items-center flex-wrap gap-2 min-h-[36px] p-2 rounded-lg border-2 border-dashed transition-colors ${
+          className={`flex items-center flex-wrap gap-2 min-h-[44px] p-3 rounded-xl border border-dashed transition-all duration-200 ${
             isOver
-              ? 'border-[#89b4fa] bg-[#89b4fa]/5'
-              : 'border-[#313244]'
+              ? 'border-[#89b4fa]/60 bg-[#89b4fa]/[0.07] shadow-lg shadow-[#89b4fa]/[0.05]'
+              : 'border-white/[0.08] hover:border-white/[0.15]'
           }`}
         >
           {items.length === 0 && (

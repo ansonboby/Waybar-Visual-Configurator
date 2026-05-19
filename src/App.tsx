@@ -78,27 +78,33 @@ function App() {
         <PreviewBar />
 
         {/* Builder / Controls Area — 80% height */}
-        <div className="flex-1 flex overflow-hidden border-t border-[#313244]">
+        <div className="flex-1 flex overflow-hidden border-t border-white/[0.06]">
           {/* Left Panel — Palette (25%) */}
-          <div className="w-1/4 border-r border-[#313244] p-4 overflow-y-auto">
-            <Palette />
+          <div className="w-1/4 border-r border-white/[0.06] p-5 overflow-y-auto bg-white/[0.02]">
+            <div className="h-full rounded-xl bg-white/[0.03] backdrop-blur-xl border border-white/[0.06] p-4">
+              <Palette />
+            </div>
           </div>
 
           {/* Center Panel — Layout Builder (50%) */}
-          <div className="flex-1 p-4 overflow-y-auto">
-            <Builder />
+          <div className="flex-1 p-5 overflow-y-auto bg-white/[0.02]">
+            <div className="h-full rounded-xl bg-white/[0.03] backdrop-blur-xl border border-white/[0.06] p-4">
+              <Builder />
+            </div>
           </div>
 
           {/* Right Panel — Inspector (25%) */}
-          <div className="w-1/4 border-l border-[#313244] p-4 overflow-y-auto flex flex-col">
-            <Inspector />
-            <button
-              onClick={() => setShowExport(true)}
-              className="mt-auto flex items-center justify-center gap-2 w-full px-3 py-2 rounded-lg text-xs font-semibold bg-[#89b4fa] text-[#1e1e2e] hover:bg-[#74c7ec] transition-colors shrink-0"
-            >
-              <Download size={14} />
-              Export Config
-            </button>
+          <div className="w-1/4 border-l border-white/[0.06] p-5 overflow-y-auto flex flex-col bg-white/[0.02]">
+            <div className="flex-1 rounded-xl bg-white/[0.03] backdrop-blur-xl border border-white/[0.06] p-4 flex flex-col">
+              <Inspector />
+              <button
+                onClick={() => setShowExport(true)}
+                className="mt-auto flex items-center justify-center gap-2 w-full px-4 py-2.5 rounded-lg text-xs font-semibold text-white bg-gradient-to-r from-[#89b4fa] to-[#b4d0fb] hover:from-[#74c7ec] hover:to-[#89b4fa] shadow-lg shadow-[#89b4fa]/20 hover:shadow-[#89b4fa]/40 transition-all duration-200 shrink-0"
+              >
+                <Download size={14} />
+                Export Config
+              </button>
+            </div>
           </div>
         </div>
       </div>

@@ -27,10 +27,10 @@ export default function ExportModal({ onClose }: { onClose: () => void }) {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm">
-      <div className="bg-[#1e1e2e] border border-[#313244] rounded-xl shadow-2xl w-[680px] max-w-[95vw] max-h-[85vh] flex flex-col overflow-hidden">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm">
+      <div className="bg-[#1a1a24]/95 backdrop-blur-xl border border-white/[0.08] rounded-xl shadow-2xl shadow-black/40 w-[680px] max-w-[95vw] max-h-[85vh] flex flex-col overflow-hidden">
         {/* Header */}
-        <div className="flex items-center justify-between px-5 py-3 border-b border-[#313244] shrink-0">
+        <div className="flex items-center justify-between px-5 py-3 border-b border-white/[0.06] shrink-0">
           <h2 className="text-sm font-semibold text-[#cdd6f4]">Export Config</h2>
           <button
             onClick={onClose}
@@ -41,7 +41,7 @@ export default function ExportModal({ onClose }: { onClose: () => void }) {
         </div>
 
         {/* Tabs */}
-        <div className="flex border-b border-[#313244] shrink-0">
+        <div className="flex border-b border-white/[0.06] shrink-0">
           <button
             onClick={() => setTab('config')}
             className={`flex items-center gap-2 px-4 py-2.5 text-xs font-medium transition-colors ${
@@ -68,22 +68,22 @@ export default function ExportModal({ onClose }: { onClose: () => void }) {
 
         {/* Code block */}
         <div className="flex-1 overflow-auto p-4">
-          <pre className="bg-[#11111b] rounded-lg p-4 overflow-x-auto text-xs font-mono leading-relaxed text-[#a6adc8] whitespace-pre-wrap break-all max-h-[55vh]">
+          <pre className="bg-[#0f0f15] rounded-lg p-4 overflow-x-auto text-xs font-mono leading-relaxed text-[#a6adc8] whitespace-pre-wrap break-all max-h-[55vh] border border-white/[0.04]">
             <code>{activeText}</code>
           </pre>
         </div>
 
         {/* Footer */}
-        <div className="flex items-center justify-end gap-3 px-5 py-3 border-t border-[#313244] shrink-0">
+        <div className="flex items-center justify-end gap-3 px-5 py-3 border-t border-white/[0.06] shrink-0">
           <button
             onClick={onClose}
-            className="px-3 py-1.5 rounded-lg text-xs font-medium text-[#a6adc8] hover:bg-[#313244] transition-colors"
+            className="px-3 py-1.5 rounded-lg text-xs font-medium text-[#a6adc8] hover:bg-white/[0.06] transition-colors"
           >
             Close
           </button>
           <button
             onClick={handleCopy}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-[#89b4fa] text-[#1e1e2e] hover:bg-[#74c7ec] transition-colors"
+            className="flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold text-white bg-gradient-to-r from-[#89b4fa] to-[#b4d0fb] hover:from-[#74c7ec] hover:to-[#89b4fa] shadow-lg shadow-[#89b4fa]/20 hover:shadow-[#89b4fa]/40 transition-all duration-200"
           >
             {copied === (tab === 'config' ? 'json' : 'css') ? (
               <>
