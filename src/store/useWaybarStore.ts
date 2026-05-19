@@ -6,6 +6,10 @@ export interface ModuleConfig {
   format?: string;
   'tooltip-format'?: string;
   'format-icons'?: string[];
+  exec?: string;
+  interval?: number;
+  'return-type'?: string;
+  states?: { warning?: number; critical?: number };
   [key: string]: unknown;
 }
 
@@ -26,6 +30,8 @@ export interface Theme {
   borderRadius: string;
   modulePadding: string;
   margin: string;
+  batteryWarningColor?: string;
+  batteryCriticalColor?: string;
 }
 
 interface WaybarState {
@@ -33,12 +39,14 @@ interface WaybarState {
   modules: Record<string, ModuleConfig>;
   theme: Theme;
   selectedModule: string | null;
+  customModuleNames: string[];
   addModule: (moduleKey: string, zone: Zone) => void;
   removeModule: (moduleKey: string, zone: Zone) => void;
   moveModule: (moduleKey: string, fromZone: Zone, toZone: Zone, toIndex: number) => void;
   setSelectedModule: (moduleId: string | null) => void;
   updateThemeProperty: <K extends keyof Theme>(key: K, value: Theme[K]) => void;
   updateModuleProperty: (moduleId: string, key: string, value: unknown) => void;
+  registerCustomModule: (name: string) => void;
 }
 
 const defaultModules: Record<string, ModuleConfig> = {
@@ -69,6 +77,8 @@ const defaultTheme: Theme = {
   borderRadius: '8px',
   modulePadding: '0 10px',
   margin: '5px 10px',
+  batteryWarningColor: '#f9e2af',
+  batteryCriticalColor: '#f38ba8',
 };
 
 export const useWaybarStore = create<WaybarState>((set) => ({
@@ -76,6 +86,7 @@ export const useWaybarStore = create<WaybarState>((set) => ({
   modules: { ...defaultModules },
   theme: { ...defaultTheme },
   selectedModule: null,
+  customModuleNames: [],
 
   addModule: (moduleKey, zone) =>
     set((state) => ({
@@ -138,6 +149,24 @@ export const useWaybarStore = create<WaybarState>((set) => ({
         modules: {
           ...state.modules,
           [moduleId]: { ...mod, [key]: value },
+        },
+      };
+    }),
+
+  registerCustomModule: (name) =>
+    set((state) => {
+      const key = `custom/${name}`;
+      if (state.modules[key]) return state;
+      return {
+        customModuleNames: [...state.customModuleNames, name],
+        modules: {
+          ...state.modules,
+          [key]: {
+            exec: `~/.config/waybar/scripts/${name}.sh`,
+            interval: 60000,
+            'return-type': 'json',
+            format: '{}',
+          },
         },
       };
     }),

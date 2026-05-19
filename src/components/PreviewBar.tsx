@@ -5,6 +5,7 @@ import {
   BatteryFull,
   Music,
   MoreHorizontal,
+  Terminal,
 } from 'lucide-react';
 
 function renderModule(key: string): React.ReactNode {
@@ -80,6 +81,16 @@ function renderModule(key: string): React.ReactNode {
     return (
       <div className="flex items-center gap-1 text-xs font-mono">
         <MoreHorizontal size={12} />
+      </div>
+    );
+  }
+
+  if (key.startsWith('custom/')) {
+    const label = key.split('/').pop()?.replace(/-/g, ' ') ?? key;
+    return (
+      <div className="flex items-center gap-1.5 text-xs font-mono">
+        <Terminal size={12} className="opacity-70" />
+        <span className="truncate max-w-[80px] opacity-80">{label}</span>
       </div>
     );
   }

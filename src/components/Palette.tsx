@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useDraggable } from '@dnd-kit/core';
 import { useWaybarStore, type Zone } from '../store/useWaybarStore';
 import {
@@ -13,6 +14,9 @@ import {
   Thermometer,
   Cpu,
   HardDrive,
+  Terminal,
+  Plus,
+  X,
 } from 'lucide-react';
 
 interface PaletteItem {
@@ -21,7 +25,7 @@ interface PaletteItem {
   icon: React.ReactNode;
 }
 
-const ALL_MODULES: PaletteItem[] = [
+const STATIC_MODULES: PaletteItem[] = [
   { key: 'hyprland/workspaces', label: 'Workspaces', icon: <Columns3 size={14} /> },
   { key: 'clock', label: 'Clock', icon: <Clock size={14} /> },
   { key: 'pulseaudio', label: 'PulseAudio', icon: <Volume2 size={14} /> },
@@ -60,11 +64,31 @@ function DraggableModule({ item }: { item: PaletteItem }) {
 }
 
 export default function Palette() {
+  const [showInput, setShowInput] = useState(false);
+  const [inputValue, setInputValue] = useState('');
+
   const layout = useWaybarStore((s) => s.layout);
+  const customModuleNames = useWaybarStore((s) => s.customModuleNames);
+  const registerCustomModule = useWaybarStore((s) => s.registerCustomModule);
   const zones: Zone[] = ['modules-left', 'modules-center', 'modules-right'];
   const assigned = new Set(zones.flatMap((z) => layout[z]));
 
-  const available = ALL_MODULES.filter((m) => !assigned.has(m.key));
+  const customItems: PaletteItem[] = customModuleNames.map((name) => ({
+    key: `custom/${name}`,
+    label: name.charAt(0).toUpperCase() + name.slice(1),
+    icon: <Terminal size={14} />,
+  }));
+
+  const allItems = [...STATIC_MODULES, ...customItems];
+  const available = allItems.filter((m) => !assigned.has(m.key));
+
+  const handleCreate = () => {
+    const trimmed = inputValue.trim();
+    if (!trimmed) return;
+    registerCustomModule(trimmed);
+    setInputValue('');
+    setShowInput(false);
+  };
 
   return (
     <div className="h-full flex flex-col">
@@ -78,6 +102,36 @@ export default function Palette() {
         {available.map((item) => (
           <DraggableModule key={item.key} item={item} />
         ))}
+      </div>
+
+      <div className="mt-3 pt-3 border-t border-white/[0.06] shrink-0">
+        {showInput ? (
+          <div className="flex items-center gap-2">
+            <input
+              type="text"
+              value={inputValue}
+              onChange={(e) => setInputValue(e.target.value)}
+              onKeyDown={(e) => { if (e.key === 'Enter') handleCreate(); if (e.key === 'Escape') setShowInput(false); }}
+              placeholder="e.g. weather"
+              autoFocus
+              className="flex-1 bg-[#16161e] border border-white/[0.08] rounded-md px-2.5 py-1.5 text-xs font-mono text-[#cdd6f4] outline-none focus:ring-2 focus:ring-[#89b4fa]/50 focus:border-[#89b4fa]/60 transition-all duration-150 placeholder:text-white/20"
+            />
+            <button
+              onClick={() => setShowInput(false)}
+              className="text-[#585b70] hover:text-[#cdd6f4] transition-colors"
+            >
+              <X size={14} />
+            </button>
+          </div>
+        ) : (
+          <button
+            onClick={() => setShowInput(true)}
+            className="flex items-center gap-2 w-full px-3 py-2 rounded-lg text-xs font-medium text-[#89b4fa] bg-[#89b4fa]/[0.08] hover:bg-[#89b4fa]/[0.12] border border-[#89b4fa]/20 transition-all duration-150"
+          >
+            <Plus size={14} />
+            Create Custom Module
+          </button>
+        )}
       </div>
     </div>
   );
