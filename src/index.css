@@ -6,7 +6,7 @@
 
 @layer base {
   body {
-    @apply bg-[#0f0f15] text-[#cdd6f4] font-sans m-0;
+    @apply bg-zinc-950 text-zinc-300 font-sans m-0;
     font-family: 'Inter', system-ui, sans-serif;
   }
 

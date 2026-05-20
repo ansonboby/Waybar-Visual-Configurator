@@ -69,22 +69,22 @@ function SortableModule({ id, zone, onRemove }: SortableModuleProps) {
         e.stopPropagation();
         setSelectedModule(isSelected ? null : id);
       }}
-      className={`group flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs font-mono cursor-grab active:cursor-grabbing select-none whitespace-nowrap transition-all duration-150 shadow-sm border ${
+      className={`group flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-mono cursor-grab active:cursor-grabbing select-none whitespace-nowrap transition-all duration-200 border ${
         isDragging
-          ? 'opacity-40 ring-2 ring-[#89b4fa] z-50 shadow-lg shadow-[#89b4fa]/10 border-[#89b4fa]/30'
+          ? 'opacity-40 ring-2 ring-white/20 z-50 shadow-lg border-white/20'
           : isSelected
-            ? 'bg-[#2d2d3d] ring-2 ring-[#89b4fa] border-[#89b4fa]/40 shadow-md'
-            : 'bg-[#23232f] hover:bg-[#2d2d3d] hover:-translate-y-0.5 hover:shadow-md border-white/[0.06]'
+            ? 'bg-zinc-800 ring-2 ring-white/20 border-white/20 shadow-md'
+            : 'bg-zinc-900 border-zinc-800 text-zinc-300 hover:bg-zinc-800 hover:border-zinc-700 hover:shadow-lg'
       }`}
     >
-      <span className="text-[#89b4fa] shrink-0 flex items-center justify-center">{moduleIcons[id] ?? null}</span>
+      <span className="text-zinc-400 shrink-0 flex items-center justify-center w-4 h-4">{moduleIcons[id] ?? null}</span>
       <span className="truncate max-w-[100px] leading-none mt-px">{label}</span>
       <button
         onClick={(e) => {
           e.stopPropagation();
           onRemove();
         }}
-        className="shrink-0 opacity-0 group-hover:opacity-100 hover:text-[#f38ba8] transition-opacity ml-1"
+        className="shrink-0 opacity-0 group-hover:opacity-100 hover:text-red-400 transition-opacity ml-1"
       >
         <X size={10} />
       </button>
@@ -106,12 +106,12 @@ function DropZone({ zone }: DropZoneProps) {
   });
 
   return (
-    <div className="flex flex-col gap-2">
+    <div className="flex flex-col gap-3">
       <div className="flex items-center justify-between">
-        <span className="text-xs font-semibold uppercase tracking-wider text-[#6c7086]">
+        <span className="text-xs font-semibold tracking-wide text-zinc-300 uppercase">
           {ZONE_LABELS[zone]}
         </span>
-        <span className="text-[10px] font-mono text-[#585b70]">
+        <span className="text-[10px] font-mono text-zinc-600">
           {items.length} module{items.length !== 1 ? 's' : ''}
         </span>
       </div>
@@ -119,14 +119,14 @@ function DropZone({ zone }: DropZoneProps) {
       <SortableContext items={items} strategy={horizontalListSortingStrategy}>
         <div
           ref={setNodeRef}
-          className={`flex items-center flex-wrap gap-2 min-h-[44px] p-3 rounded-xl border border-dashed transition-all duration-200 ${
+          className={`flex items-center flex-wrap gap-2 min-h-[48px] p-4 rounded-xl border border-dashed transition-all duration-200 ${
             isOver
-              ? 'border-[#89b4fa]/60 bg-[#89b4fa]/[0.07] shadow-lg shadow-[#89b4fa]/[0.05]'
+              ? 'border-white/30 bg-white/[0.05] shadow-lg'
               : 'border-white/[0.08] hover:border-white/[0.15]'
           }`}
         >
           {items.length === 0 && (
-            <span className="text-[11px] text-[#585b70] italic">
+            <span className="text-[11px] text-zinc-600 italic">
               Drop modules here
             </span>
           )}
@@ -149,10 +149,10 @@ export default function Builder() {
 
   return (
     <div className="h-full flex flex-col">
-      <h2 className="text-sm font-semibold uppercase tracking-wider text-[#6c7086] mb-3 shrink-0">
+      <h2 className="text-sm font-semibold tracking-wide text-zinc-300 uppercase mb-4 shrink-0">
         Layout Builder
       </h2>
-      <div className="flex flex-col gap-4 overflow-y-auto flex-1 pr-1">
+      <div className="flex flex-col gap-5 overflow-y-auto flex-1 pr-1">
         {zones.map((zone) => (
           <DropZone key={zone} zone={zone} />
         ))}

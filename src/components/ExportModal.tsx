@@ -28,26 +28,24 @@ export default function ExportModal({ onClose }: { onClose: () => void }) {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm">
-      <div className="bg-[#1a1a24]/95 backdrop-blur-xl border border-white/[0.08] rounded-xl shadow-2xl shadow-black/40 w-[680px] max-w-[95vw] max-h-[85vh] flex flex-col overflow-hidden">
-        {/* Header */}
-        <div className="flex items-center justify-between px-5 py-3 border-b border-white/[0.06] shrink-0">
-          <h2 className="text-sm font-semibold text-[#cdd6f4]">Export Config</h2>
+      <div className="bg-zinc-900/95 backdrop-blur-xl border border-white/[0.08] rounded-2xl shadow-2xl shadow-black/40 w-[680px] max-w-[95vw] max-h-[85vh] flex flex-col overflow-hidden">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-white/[0.06] shrink-0">
+          <h2 className="text-sm font-semibold tracking-wide text-zinc-200 uppercase">Export Config</h2>
           <button
             onClick={onClose}
-            className="text-[#585b70] hover:text-[#cdd6f4] transition-colors"
+            className="text-zinc-600 hover:text-zinc-300 transition-colors"
           >
             <X size={16} />
           </button>
         </div>
 
-        {/* Tabs */}
         <div className="flex border-b border-white/[0.06] shrink-0">
           <button
             onClick={() => setTab('config')}
-            className={`flex items-center gap-2 px-4 py-2.5 text-xs font-medium transition-colors ${
+            className={`flex items-center gap-2 px-4 py-2.5 text-xs font-medium transition-all duration-200 ${
               tab === 'config'
-                ? 'text-[#89b4fa] border-b-2 border-[#89b4fa] bg-[#89b4fa]/5'
-                : 'text-[#585b70] hover:text-[#a6adc8]'
+                ? 'text-zinc-200 border-b-2 border-white/30 bg-white/[0.03]'
+                : 'text-zinc-600 hover:text-zinc-400'
             }`}
           >
             <FileJson size={14} />
@@ -55,10 +53,10 @@ export default function ExportModal({ onClose }: { onClose: () => void }) {
           </button>
           <button
             onClick={() => setTab('css')}
-            className={`flex items-center gap-2 px-4 py-2.5 text-xs font-medium transition-colors ${
+            className={`flex items-center gap-2 px-4 py-2.5 text-xs font-medium transition-all duration-200 ${
               tab === 'css'
-                ? 'text-[#89b4fa] border-b-2 border-[#89b4fa] bg-[#89b4fa]/5'
-                : 'text-[#585b70] hover:text-[#a6adc8]'
+                ? 'text-zinc-200 border-b-2 border-white/30 bg-white/[0.03]'
+                : 'text-zinc-600 hover:text-zinc-400'
             }`}
           >
             <FileText size={14} />
@@ -66,24 +64,22 @@ export default function ExportModal({ onClose }: { onClose: () => void }) {
           </button>
         </div>
 
-        {/* Code block */}
         <div className="flex-1 overflow-auto p-4">
-          <pre className="bg-[#0f0f15] rounded-lg p-4 overflow-x-auto text-xs font-mono leading-relaxed text-[#a6adc8] whitespace-pre-wrap break-all max-h-[55vh] border border-white/[0.04]">
+          <pre className="bg-zinc-950 rounded-xl p-4 overflow-x-auto text-xs font-mono leading-relaxed text-zinc-400 whitespace-pre-wrap break-all max-h-[55vh] border border-white/[0.04]">
             <code>{activeText}</code>
           </pre>
         </div>
 
-        {/* Footer */}
-        <div className="flex items-center justify-end gap-3 px-5 py-3 border-t border-white/[0.06] shrink-0">
+        <div className="flex items-center justify-end gap-3 px-6 py-4 border-t border-white/[0.06] shrink-0">
           <button
             onClick={onClose}
-            className="px-3 py-1.5 rounded-lg text-xs font-medium text-[#a6adc8] hover:bg-white/[0.06] transition-colors"
+            className="px-3 py-1.5 rounded-lg text-xs font-medium text-zinc-400 hover:text-zinc-200 hover:bg-white/[0.06] transition-all duration-200"
           >
             Close
           </button>
           <button
             onClick={handleCopy}
-            className="flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold text-white bg-gradient-to-r from-[#89b4fa] to-[#b4d0fb] hover:from-[#74c7ec] hover:to-[#89b4fa] shadow-lg shadow-[#89b4fa]/20 hover:shadow-[#89b4fa]/40 transition-all duration-200"
+            className="flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold text-zinc-900 bg-gradient-to-r from-zinc-100 to-zinc-300 hover:from-zinc-200 hover:to-zinc-400 shadow-lg shadow-white/10 hover:shadow-white/20 transition-all duration-200"
           >
             {copied === (tab === 'config' ? 'json' : 'css') ? (
               <>
