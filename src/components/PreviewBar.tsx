@@ -169,9 +169,13 @@ export default function PreviewBar() {
       className="relative flex-shrink-0 flex items-start justify-center overflow-hidden"
       style={{ height: '20%' }}
     >
-      {/* Fake desktop wallpaper */}
-      <div className="absolute inset-0 bg-gradient-to-br from-[#0a0a10] via-[#0f0f15] to-[#0d0d12]" />
-      <div className="absolute inset-0 dot-grid" />
+      {/* Fake desktop wallpaper with dot-grid texture */}
+      <div className="absolute inset-0" style={{ backgroundColor: '#0a0b10', backgroundImage: 'radial-gradient(rgba(122,162,247,0.07) 1px, transparent 1px)', backgroundSize: '20px 20px' }} />
+
+      {/* Fake desktop window shapes */}
+      <div className="absolute bottom-6 left-[10%] w-[40%] h-[45%] rounded-xl pointer-events-none" style={{ backgroundColor: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.04)' }} />
+      <div className="absolute bottom-6 right-[8%] w-[30%] h-[35%] rounded-xl pointer-events-none" style={{ backgroundColor: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.04)' }} />
+      <div className="absolute top-[15%] right-[12%] w-[22%] h-[28%] rounded-xl pointer-events-none" style={{ backgroundColor: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.04)' }} />
 
       {/* Desktop content hint */}
       <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none">

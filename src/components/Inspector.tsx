@@ -1,16 +1,19 @@
+import { useRef } from 'react';
 import { useWaybarStore, type BarStyle } from '../store/useWaybarStore';
 import { ArrowLeft, Terminal, BatteryWarning, LayoutGrid, Radius, PaintBucket, Sparkles } from 'lucide-react';
 
 function ColorInput({ value, onChange }: { value: string; onChange: (v: string) => void }) {
+  const inputRef = useRef<HTMLInputElement>(null);
   return (
     <div className="relative shrink-0">
       <input
+        ref={inputRef}
         type="color"
         value={value}
         onChange={(e) => onChange(e.target.value)}
         className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
       />
-      <div className="w-[18px] h-[18px] rounded-md border border-[rgba(255,255,255,0.1)] cursor-pointer" style={{ backgroundColor: value }} />
+      <div className="w-[22px] h-[22px] rounded-md border border-[rgba(255,255,255,0.15)] cursor-pointer" style={{ backgroundColor: value }} onClick={() => inputRef.current?.click()} />
     </div>
   );
 }
@@ -50,13 +53,13 @@ function Toggle({ value, onChange, label }: { value: boolean; onChange: (v: bool
 
 function SegmentedControl<T extends string>({ options, value, onChange }: { options: { value: T; label: string }[]; value: T; onChange: (v: T) => void }) {
   return (
-    <div className="flex rounded-full bg-[#1a1b26] border border-[rgba(255,255,255,0.08)] p-0.5 gap-0.5">
+    <div className="flex bg-[#0d0e14] border border-[rgba(255,255,255,0.08)] rounded-full p-[3px]">
       {options.map((opt) => (
         <button key={opt.value} onClick={() => onChange(opt.value)}
-          className={`flex-1 px-4 py-1.5 text-xs font-medium rounded-full transition-all duration-200 ${
+          className={`text-xs font-medium rounded-full transition-all duration-200 ${
             value === opt.value
-              ? 'bg-[#7aa2f7] text-white shadow-sm'
-              : 'text-zinc-500 hover:text-zinc-300'
+              ? 'bg-[#1e2030] text-[#c0caf5] px-4 py-1'
+              : 'text-zinc-500 hover:text-zinc-300 px-4 py-1'
           }`}>
           {opt.label}
         </button>
