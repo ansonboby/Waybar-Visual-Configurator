@@ -74,40 +74,44 @@ function App() {
 
   return (
     <DndContext sensors={sensors} onDragEnd={handleDragEnd}>
-      <div className="h-screen w-screen flex flex-col dark bg-zinc-950 relative">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(255,255,255,0.03)_0%,transparent_70%)] pointer-events-none" />
-
+      <div className="h-screen w-screen flex flex-col dark bg-[#0d0e14] relative">
         <div className="relative z-10 flex flex-col h-full">
           <PreviewBar />
 
-          <div className="flex-1 flex overflow-hidden border-t border-white/[0.05]">
-            <div className="w-1/4 border-r border-white/[0.05] p-6 overflow-y-auto">
-              <div className="h-full bg-white/[0.02] border border-white/[0.05] rounded-2xl backdrop-blur-md p-6">
-                <Palette />
-              </div>
+          <div className="flex-1 flex gap-3 overflow-hidden p-6 pt-0">
+            <div className="w-1/4 overflow-y-auto bg-[#13141c] border border-[rgba(255,255,255,0.06)] rounded-2xl p-6">
+              <Palette />
             </div>
 
-            <div className="flex-1 p-6 overflow-y-auto">
-              <div className="h-full bg-white/[0.02] border border-white/[0.05] rounded-2xl backdrop-blur-md p-6">
-                <Builder />
-              </div>
+            <div className="flex-1 overflow-y-auto bg-[#13141c] border border-[rgba(255,255,255,0.06)] rounded-2xl p-6">
+              <Builder />
             </div>
 
-            <div className="w-1/4 border-l border-white/[0.05] p-6 overflow-y-auto flex flex-col">
-              <div className="flex-1 bg-white/[0.02] border border-white/[0.05] rounded-2xl backdrop-blur-md p-6 flex flex-col">
-                <Inspector />
-                <button
-                  onClick={() => setShowExport(true)}
-                  className="mt-auto flex items-center justify-center gap-2 w-full px-4 py-2.5 rounded-lg text-xs font-semibold text-white bg-gradient-to-r from-zinc-100 to-zinc-300 hover:from-zinc-200 hover:to-zinc-400 text-zinc-900 shadow-lg shadow-white/10 hover:shadow-white/20 transition-all duration-200 shrink-0"
-                >
-                  <Download size={14} />
-                  Export Config
-                </button>
-              </div>
+            <div className="w-1/4 overflow-y-auto flex flex-col bg-[#13141c] border border-[rgba(255,255,255,0.06)] rounded-2xl p-6">
+              <Inspector />
             </div>
           </div>
         </div>
       </div>
+
+      <button
+        onClick={() => setShowExport(true)}
+        className="fixed top-4 right-4 z-50 flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg font-mono text-[13px] tracking-[0.05em] font-semibold text-white"
+        style={{
+          background: 'linear-gradient(135deg, #7aa2f7, #bb9af7)',
+        }}
+        onMouseEnter={(e) => {
+          e.currentTarget.style.filter = 'brightness(1.1)';
+          e.currentTarget.style.boxShadow = '0 0 20px rgba(122,162,247,0.25)';
+        }}
+        onMouseLeave={(e) => {
+          e.currentTarget.style.filter = 'none';
+          e.currentTarget.style.boxShadow = 'none';
+        }}
+      >
+        <Download size={14} />
+        Export Config
+      </button>
 
       {showExport && <ExportModal onClose={() => setShowExport(false)} />}
     </DndContext>

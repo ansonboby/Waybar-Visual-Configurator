@@ -117,6 +117,13 @@ function buildShadowStyle(theme: ReturnType<typeof useWaybarStore.getState>['the
   return `0 0 ${spread}px ${Math.max(0, spread - 4)}px ${color}66`;
 }
 
+function buildBarShadow(theme: ReturnType<typeof useWaybarStore.getState>['theme']): string {
+  if (theme.barStyle === 'floating') {
+    return '0 4px 16px rgba(0,0,0,0.4)';
+  }
+  return '0 8px 32px rgba(0,0,0,0.5)';
+}
+
 export default function PreviewBar() {
   const layout = useWaybarStore((s) => s.layout);
   const theme = useWaybarStore((s) => s.theme);
@@ -128,12 +135,17 @@ export default function PreviewBar() {
     ? `${theme.borderWidth}px solid ${theme.borderColor}`
     : undefined;
   const shadowStyle = buildShadowStyle(theme);
+  const barShadow = buildBarShadow(theme);
+
+  const combinedShadow = shadowStyle !== 'none'
+    ? `${barShadow}, ${shadowStyle}`
+    : barShadow;
 
   const zoneStyle = isFloating
     ? {
         backgroundColor: theme.backgroundColor,
         borderRadius: borderRadiusStyle,
-        boxShadow: shadowStyle,
+        boxShadow: combinedShadow,
         border: borderStyle,
         padding: `0 ${Math.max(6, layout.spacing * 2)}px`,
         minHeight: `${layout.height}px`,
@@ -159,6 +171,7 @@ export default function PreviewBar() {
     >
       {/* Fake desktop wallpaper */}
       <div className="absolute inset-0 bg-gradient-to-br from-[#0a0a10] via-[#0f0f15] to-[#0d0d12]" />
+      <div className="absolute inset-0 dot-grid" />
 
       {/* Desktop content hint */}
       <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none">
@@ -196,7 +209,7 @@ export default function PreviewBar() {
             height: `${layout.height}px`,
             backgroundColor: theme.backgroundColor,
             borderRadius: borderRadiusStyle,
-            boxShadow: shadowStyle,
+            boxShadow: combinedShadow,
             border: borderStyle,
             margin: theme.margin,
             color: theme.textColor,

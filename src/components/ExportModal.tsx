@@ -30,7 +30,7 @@ export default function ExportModal({ onClose }: { onClose: () => void }) {
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm">
       <div className="bg-zinc-900/95 backdrop-blur-xl border border-white/[0.08] rounded-2xl shadow-2xl shadow-black/40 w-[680px] max-w-[95vw] max-h-[85vh] flex flex-col overflow-hidden">
         <div className="flex items-center justify-between px-6 py-4 border-b border-white/[0.06] shrink-0">
-          <h2 className="text-sm font-semibold tracking-wide text-zinc-200 uppercase">Export Config</h2>
+          <h2 className="text-[10px] font-mono tracking-[0.1em] uppercase text-[#565f89]">Export Config</h2>
           <button
             onClick={onClose}
             className="text-zinc-600 hover:text-zinc-300 transition-colors"
@@ -79,7 +79,18 @@ export default function ExportModal({ onClose }: { onClose: () => void }) {
           </button>
           <button
             onClick={handleCopy}
-            className="flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold text-zinc-900 bg-gradient-to-r from-zinc-100 to-zinc-300 hover:from-zinc-200 hover:to-zinc-400 shadow-lg shadow-white/10 hover:shadow-white/20 transition-all duration-200"
+              className="flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold text-white"
+              style={{
+                background: 'linear-gradient(135deg, #7aa2f7, #bb9af7)',
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.filter = 'brightness(1.1)';
+                e.currentTarget.style.boxShadow = '0 0 20px rgba(122,162,247,0.25)';
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.filter = 'none';
+                e.currentTarget.style.boxShadow = 'none';
+              }}
           >
             {copied === (tab === 'config' ? 'json' : 'css') ? (
               <>

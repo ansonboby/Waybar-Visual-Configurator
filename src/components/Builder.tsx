@@ -69,12 +69,12 @@ function SortableModule({ id, zone, onRemove }: SortableModuleProps) {
         e.stopPropagation();
         setSelectedModule(isSelected ? null : id);
       }}
-      className={`group flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-mono cursor-grab active:cursor-grabbing select-none whitespace-nowrap transition-all duration-200 border ${
+      className={`group flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[12px] font-mono cursor-grab active:cursor-grabbing select-none whitespace-nowrap transition-all duration-150 border ${
         isDragging
-          ? 'opacity-40 ring-2 ring-white/20 z-50 shadow-lg border-white/20'
+          ? 'opacity-40 ring-2 ring-white/20 z-50 border-white/20'
           : isSelected
-            ? 'bg-zinc-800 ring-2 ring-white/20 border-white/20 shadow-md'
-            : 'bg-zinc-900 border-zinc-800 text-zinc-300 hover:bg-zinc-800 hover:border-zinc-700 hover:shadow-lg'
+            ? 'border-[#7aa2f7] bg-[rgba(122,162,247,0.08)]'
+            : 'bg-[#1e2030] border-[rgba(255,255,255,0.08)] text-zinc-300 hover:border-[rgba(122,162,247,0.35)]'
       }`}
     >
       <span className="text-zinc-400 shrink-0 flex items-center justify-center w-4 h-4">{moduleIcons[id] ?? null}</span>
@@ -84,7 +84,7 @@ function SortableModule({ id, zone, onRemove }: SortableModuleProps) {
           e.stopPropagation();
           onRemove();
         }}
-        className="shrink-0 opacity-0 group-hover:opacity-100 hover:text-red-400 transition-opacity ml-1"
+        className="shrink-0 opacity-0 group-hover:opacity-100 text-[#f7768e] transition-all ml-1"
       >
         <X size={10} />
       </button>
@@ -108,11 +108,11 @@ function DropZone({ zone }: DropZoneProps) {
   return (
     <div className="flex flex-col gap-3">
       <div className="flex items-center justify-between">
-        <span className="text-xs font-semibold tracking-wide text-zinc-300 uppercase">
+        <span className="text-[10px] font-mono tracking-[0.1em] uppercase text-[#565f89]">
           {ZONE_LABELS[zone]}
         </span>
-        <span className="text-[10px] font-mono text-zinc-600">
-          {items.length} module{items.length !== 1 ? 's' : ''}
+        <span className="text-[10px] font-mono bg-[rgba(122,162,247,0.1)] text-[#7aa2f7] rounded-full px-2 py-0.5">
+          {items.length}
         </span>
       </div>
 
@@ -121,8 +121,8 @@ function DropZone({ zone }: DropZoneProps) {
           ref={setNodeRef}
           className={`flex items-center flex-wrap gap-2 min-h-[48px] p-4 rounded-xl border border-dashed transition-all duration-200 ${
             isOver
-              ? 'border-white/30 bg-white/[0.05] shadow-lg'
-              : 'border-white/[0.08] hover:border-white/[0.15]'
+              ? 'border-[rgba(122,162,247,0.25)] bg-[rgba(122,162,247,0.03)]'
+              : 'border-[rgba(255,255,255,0.05)]'
           }`}
         >
           {items.length === 0 && (
@@ -149,7 +149,7 @@ export default function Builder() {
 
   return (
     <div className="h-full flex flex-col">
-      <h2 className="text-sm font-semibold tracking-wide text-zinc-300 uppercase mb-4 shrink-0">
+      <h2 className="text-[10px] font-mono tracking-[0.1em] uppercase text-[#565f89] mb-4 shrink-0">
         Layout Builder
       </h2>
       <div className="flex flex-col gap-5 overflow-y-auto flex-1 pr-1">

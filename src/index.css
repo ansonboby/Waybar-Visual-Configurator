@@ -1,16 +1,25 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   body {
-    @apply bg-zinc-950 text-zinc-300 font-sans m-0;
-    font-family: 'Inter', system-ui, sans-serif;
+    @apply bg-[#0d0e14] text-zinc-300 font-sans m-0;
+    font-family: 'DM Sans', system-ui, sans-serif;
   }
 
   #root {
     @apply h-screen w-screen flex flex-col overflow-hidden;
   }
+}
+
+@layer utilities {
+  .dot-grid {
+    background-image: radial-gradient(rgba(122,162,247,0.08) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+}
+
+input[type="range"] {
+  accent-color: #7aa2f7;
 }

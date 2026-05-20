@@ -51,13 +51,13 @@ function DraggableModule({ item }: { item: PaletteItem }) {
       ref={setNodeRef}
       {...listeners}
       {...attributes}
-      className={`flex items-center gap-3 px-3 py-2 rounded-lg cursor-grab active:cursor-grabbing text-xs font-medium transition-all duration-200 ${
+      className={`flex items-center gap-3 px-3 py-2 rounded-lg cursor-grab active:cursor-grabbing font-mono text-[13px] text-[#a9b1d6] transition-all duration-150 ${
         isDragging
-          ? 'opacity-40 ring-2 ring-white/20 shadow-lg'
-          : 'bg-zinc-900 border border-zinc-800 text-zinc-300 hover:bg-zinc-800 hover:border-zinc-700 hover:shadow-lg'
+          ? 'opacity-40 ring-2 ring-white/20'
+          : 'bg-[#1a1b26] border border-[rgba(255,255,255,0.07)] hover:border-[rgba(122,162,247,0.35)] hover:bg-[#1e2030]'
       }`}
     >
-      <span className="text-zinc-400 flex items-center justify-center w-4 h-4">{item.icon}</span>
+      <span className="text-[#565f89] flex items-center justify-center w-[15px] h-[15px]">{item.icon}</span>
       <span className="leading-none mt-px">{item.label}</span>
     </div>
   );
@@ -92,7 +92,7 @@ export default function Palette() {
 
   return (
     <div className="h-full flex flex-col">
-      <h2 className="text-sm font-semibold tracking-wide text-zinc-300 uppercase mb-4 px-1 shrink-0">
+      <h2 className="text-[10px] font-mono tracking-[0.1em] uppercase text-[#565f89] mb-4 px-1 shrink-0">
         Available Modules
       </h2>
       <div className="flex flex-col gap-2 overflow-y-auto flex-1 pr-1">
@@ -114,7 +114,7 @@ export default function Palette() {
               onKeyDown={(e) => { if (e.key === 'Enter') handleCreate(); if (e.key === 'Escape') setShowInput(false); }}
               placeholder="e.g. weather"
               autoFocus
-              className="flex-1 bg-zinc-900 border border-white/10 rounded-lg px-3 py-2 text-xs font-mono text-zinc-200 outline-none focus:ring-2 focus:ring-white/20 focus:border-white/20 transition-all duration-150 placeholder:text-zinc-600"
+              className="flex-1 bg-[#1a1b26] border border-[rgba(255,255,255,0.08)] rounded-lg px-3 py-2 text-xs font-mono text-zinc-200 outline-none focus:ring-2 focus:ring-[rgba(122,162,247,0.4)] focus:border-[rgba(122,162,247,0.4)] transition-all duration-150 placeholder:text-zinc-600"
             />
             <button
               onClick={() => setShowInput(false)}
@@ -126,7 +126,7 @@ export default function Palette() {
         ) : (
           <button
             onClick={() => setShowInput(true)}
-            className="flex items-center gap-2 w-full px-3 py-2 rounded-lg text-xs font-medium text-zinc-400 bg-zinc-900 border border-zinc-800 hover:bg-zinc-800 hover:border-zinc-700 hover:text-zinc-200 transition-all duration-200"
+            className="flex items-center gap-2 w-full px-3 py-2 rounded-lg text-xs font-medium text-zinc-400 bg-[#1a1b26] border border-[rgba(255,255,255,0.07)] hover:bg-[#1e2030] hover:border-[rgba(122,162,247,0.35)] hover:text-zinc-200 transition-all duration-150"
           >
             <Plus size={14} />
             Create Custom Module

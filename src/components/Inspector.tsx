@@ -3,14 +3,14 @@ import { ArrowLeft, Terminal, BatteryWarning, LayoutGrid, Radius, PaintBucket, S
 
 function ColorInput({ value, onChange }: { value: string; onChange: (v: string) => void }) {
   return (
-    <div className="relative">
+    <div className="relative shrink-0">
       <input
         type="color"
         value={value}
         onChange={(e) => onChange(e.target.value)}
         className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
       />
-      <div className="w-6 h-6 rounded-md border border-white/10 cursor-pointer shadow-sm" style={{ backgroundColor: value }} />
+      <div className="w-[18px] h-[18px] rounded-md border border-[rgba(255,255,255,0.1)] cursor-pointer" style={{ backgroundColor: value }} />
     </div>
   );
 }
@@ -18,14 +18,21 @@ function ColorInput({ value, onChange }: { value: string; onChange: (v: string) 
 function TextInput({ value, onChange, placeholder, className, type = 'text' }: { value: string; onChange: (v: string) => void; placeholder?: string; className?: string; type?: string }) {
   return (
     <input type={type} value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder}
-      className={`bg-zinc-900 border border-white/10 rounded-lg px-3 py-2 text-xs font-mono text-zinc-200 outline-none focus:ring-2 focus:ring-white/20 focus:border-white/20 transition-all duration-150 placeholder:text-zinc-600 ${className ?? ''}`} />
+      className={`bg-[#1a1b26] border border-[rgba(255,255,255,0.08)] rounded-lg px-3 py-2 text-[13px] font-mono text-zinc-200 outline-none focus:ring-2 focus:ring-[rgba(122,162,247,0.4)] focus:border-[rgba(122,162,247,0.4)] transition-all duration-150 placeholder:text-zinc-600 ${className ?? ''}`} />
   );
 }
 
 function NumberInput({ value, onChange, placeholder, className }: { value: number; onChange: (v: number) => void; placeholder?: string; className?: string }) {
   return (
     <input type="number" value={value} onChange={(e) => onChange(Number(e.target.value))} placeholder={placeholder}
-      className={`bg-zinc-900 border border-white/10 rounded-lg px-3 py-2 text-xs font-mono text-zinc-200 outline-none focus:ring-2 focus:ring-white/20 focus:border-white/20 transition-all duration-150 placeholder:text-zinc-600 w-full ${className ?? ''}`} />
+      className={`bg-[#1a1b26] border border-[rgba(255,255,255,0.08)] rounded-lg px-3 py-2 text-[13px] font-mono text-zinc-200 outline-none focus:ring-2 focus:ring-[rgba(122,162,247,0.4)] focus:border-[rgba(122,162,247,0.4)] transition-all duration-150 placeholder:text-zinc-600 w-full ${className ?? ''}`} />
+  );
+}
+
+function RangeInput({ value, onChange, min = 0, max = 100, step = 1 }: { value: number; onChange: (v: number) => void; min?: number; max?: number; step?: number }) {
+  return (
+    <input type="range" min={min} max={max} step={step} value={value} onChange={(e) => onChange(Number(e.target.value))}
+      className="w-full h-1.5 rounded-full appearance-none cursor-pointer bg-[rgba(255,255,255,0.08)] [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-3.5 [&::-webkit-slider-thumb]:h-3.5 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-[#7aa2f7] [&::-webkit-slider-thumb]:shadow-md" />
   );
 }
 
@@ -43,12 +50,12 @@ function Toggle({ value, onChange, label }: { value: boolean; onChange: (v: bool
 
 function SegmentedControl<T extends string>({ options, value, onChange }: { options: { value: T; label: string }[]; value: T; onChange: (v: T) => void }) {
   return (
-    <div className="flex rounded-lg bg-zinc-900 border border-zinc-800 p-0.5 gap-0.5">
+    <div className="flex rounded-full bg-[#1a1b26] border border-[rgba(255,255,255,0.08)] p-0.5 gap-0.5">
       {options.map((opt) => (
         <button key={opt.value} onClick={() => onChange(opt.value)}
-          className={`flex-1 px-3 py-1.5 text-xs font-medium rounded-md transition-all duration-200 ${
+          className={`flex-1 px-4 py-1.5 text-xs font-medium rounded-full transition-all duration-200 ${
             value === opt.value
-              ? 'bg-white/10 text-zinc-200 shadow-sm'
+              ? 'bg-[#7aa2f7] text-white shadow-sm'
               : 'text-zinc-500 hover:text-zinc-300'
           }`}>
           {opt.label}
@@ -64,11 +71,11 @@ function GlobalThemeForm() {
 
   return (
     <div className="flex flex-col gap-4">
-      <h2 className="text-sm font-semibold tracking-wide text-zinc-300 uppercase">Global Theme</h2>
+      <h2 className="text-[10px] font-mono tracking-[0.1em] uppercase text-[#565f89]">Global Theme</h2>
       <p className="text-[11px] text-zinc-600 leading-relaxed">Change the base style of the Waybar. Values update the live preview in real time.</p>
 
       <div className="border border-white/[0.06] rounded-xl p-4 space-y-3">
-        <div className="flex items-center gap-1.5 text-xs font-semibold text-zinc-400">
+        <div className="flex items-center gap-1.5 text-[10px] font-mono tracking-[0.1em] uppercase text-[#565f89]">
           <LayoutGrid size={14} className="w-4 h-4" />
           Bar Architecture
         </div>
@@ -88,7 +95,7 @@ function GlobalThemeForm() {
       </div>
 
       <div className="border border-white/[0.06] rounded-xl p-4 space-y-3">
-        <div className="flex items-center gap-1.5 text-xs font-semibold text-zinc-400">
+        <div className="flex items-center gap-1.5 text-[10px] font-mono tracking-[0.1em] uppercase text-[#565f89]">
           <PaintBucket size={14} className="w-4 h-4" />
           Core Colors
         </div>
@@ -104,7 +111,7 @@ function GlobalThemeForm() {
       </div>
 
       <div className="border border-white/[0.06] rounded-xl p-4 space-y-3">
-        <div className="flex items-center gap-1.5 text-xs font-semibold text-zinc-400">
+        <div className="flex items-center gap-1.5 text-[10px] font-mono tracking-[0.1em] uppercase text-[#565f89]">
           <Radius size={14} className="w-4 h-4" />
           Advanced Geometry
         </div>
@@ -128,7 +135,7 @@ function GlobalThemeForm() {
       </div>
 
       <div className="border border-white/[0.06] rounded-xl p-4 space-y-3">
-        <div className="flex items-center gap-1.5 text-xs font-semibold text-zinc-400">
+        <div className="flex items-center gap-1.5 text-[10px] font-mono tracking-[0.1em] uppercase text-[#565f89]">
           <Sparkles size={14} className="w-4 h-4" />
           Glow & Borders
         </div>
@@ -141,11 +148,17 @@ function GlobalThemeForm() {
         </label>
         <label className="flex flex-col gap-1">
           <span className="text-[11px] font-medium text-zinc-400">Shadow Spread (px)</span>
-          <NumberInput value={theme.shadowSpread} onChange={(v) => updateThemeProperty('shadowSpread', v)} placeholder="8" />
+          <div className="flex items-center gap-2">
+            <RangeInput value={theme.shadowSpread} onChange={(v) => updateThemeProperty('shadowSpread', v)} min={0} max={32} />
+            <span className="text-[11px] font-mono text-zinc-500 w-6 text-right">{theme.shadowSpread}</span>
+          </div>
         </label>
         <label className="flex flex-col gap-1">
           <span className="text-[11px] font-medium text-zinc-400">Border Width (px)</span>
-          <NumberInput value={theme.borderWidth} onChange={(v) => updateThemeProperty('borderWidth', v)} placeholder="0" />
+          <div className="flex items-center gap-2">
+            <RangeInput value={theme.borderWidth} onChange={(v) => updateThemeProperty('borderWidth', v)} min={0} max={8} />
+            <span className="text-[11px] font-mono text-zinc-500 w-6 text-right">{theme.borderWidth}</span>
+          </div>
         </label>
         <label className="flex flex-col gap-1">
           <span className="text-[11px] font-medium text-zinc-400">Border Color</span>
@@ -157,7 +170,7 @@ function GlobalThemeForm() {
       </div>
 
       <div className="border border-white/[0.06] rounded-xl p-4 space-y-3">
-        <div className="flex items-center gap-1.5 text-xs font-semibold text-zinc-400">Spacing</div>
+        <div className="flex items-center gap-1.5 text-[10px] font-mono tracking-[0.1em] uppercase text-[#565f89]">Spacing</div>
         {(['modulePadding', 'margin'] as const).map((key) => (
           <label key={key} className="flex flex-col gap-1">
             <span className="text-[11px] font-medium text-zinc-400 capitalize">{key.replace(/([A-Z])/g, ' $1')}</span>
@@ -190,7 +203,7 @@ function CustomModuleForm({ moduleId }: { moduleId: string }) {
   return (
     <div className="flex flex-col gap-4">
       <button onClick={() => setSelectedModule(null)} className="flex items-center gap-1.5 text-xs text-zinc-400 hover:text-zinc-200 transition-colors self-start"><ArrowLeft size={12} /> Back to Global Theme</button>
-      <div className="flex items-center gap-2"><Terminal size={14} className="text-zinc-400" /><h2 className="text-sm font-semibold tracking-wide text-zinc-300 uppercase">{label}</h2></div>
+      <div className="flex items-center gap-2"><Terminal size={14} className="text-zinc-400" /><h2 className="text-[10px] font-mono tracking-[0.1em] uppercase text-[#565f89]">{label}</h2></div>
       <p className="text-[11px] text-zinc-600 leading-relaxed">Configure this custom script module.</p>
       <label className="flex flex-col gap-1.5"><span className="text-xs font-medium text-zinc-400">Command (exec)</span><TextInput value={moduleConfig.exec ?? ''} onChange={(v) => updateModuleProperty(moduleId, 'exec', v)} placeholder="~/.config/waybar/scripts/weather.sh" /></label>
       <label className="flex flex-col gap-1.5"><span className="text-xs font-medium text-zinc-400">Interval (ms)</span><NumberInput value={moduleConfig.interval ?? 60000} onChange={(v) => updateModuleProperty(moduleId, 'interval', v)} placeholder="60000" /></label>
@@ -212,11 +225,11 @@ function BatteryModuleForm({ moduleId }: { moduleId: string }) {
   return (
     <div className="flex flex-col gap-4">
       <button onClick={() => setSelectedModule(null)} className="flex items-center gap-1.5 text-xs text-zinc-400 hover:text-zinc-200 transition-colors self-start"><ArrowLeft size={12} /> Back to Global Theme</button>
-      <div className="flex items-center gap-2"><BatteryWarning size={14} className="text-zinc-400" /><h2 className="text-sm font-semibold tracking-wide text-zinc-300 uppercase">Battery</h2></div>
+      <div className="flex items-center gap-2"><BatteryWarning size={14} className="text-zinc-400" /><h2 className="text-[10px] font-mono tracking-[0.1em] uppercase text-[#565f89]">Battery</h2></div>
       <p className="text-[11px] text-zinc-600 leading-relaxed">Configure battery display and state thresholds.</p>
       <label className="flex flex-col gap-1.5"><span className="text-xs font-medium text-zinc-400">Format</span><TextInput value={moduleConfig.format ?? '{capacity}%'} onChange={(v) => updateModuleProperty(moduleId, 'format', v)} /></label>
       <div className="border-t border-white/[0.06] pt-4 mt-1">
-        <h3 className="text-xs font-semibold tracking-wide text-zinc-300 uppercase mb-3 flex items-center gap-1.5"><BatteryWarning size={12} /> States & Thresholds</h3>
+        <h3 className="text-[10px] font-mono tracking-[0.1em] uppercase text-[#565f89] mb-3 flex items-center gap-1.5"><BatteryWarning size={12} /> States & Thresholds</h3>
         <label className="flex flex-col gap-1.5 mb-2.5"><span className="text-xs font-medium text-zinc-400">Warning %</span><NumberInput value={states.warning ?? 30} onChange={(v) => updateModuleProperty(moduleId, 'states', { ...states, warning: v })} placeholder="30" /></label>
         <label className="flex flex-col gap-1.5 mb-2.5"><span className="text-xs font-medium text-zinc-400">Warning Color</span><div className="flex items-center gap-2"><ColorInput value={theme.batteryWarningColor ?? '#f9e2af'} onChange={(v) => updateThemeProperty('batteryWarningColor', v)} /><TextInput value={theme.batteryWarningColor ?? '#f9e2af'} onChange={(v) => updateThemeProperty('batteryWarningColor', v)} /></div></label>
         <label className="flex flex-col gap-1.5 mb-2.5"><span className="text-xs font-medium text-zinc-400">Critical %</span><NumberInput value={states.critical ?? 15} onChange={(v) => updateModuleProperty(moduleId, 'states', { ...states, critical: v })} placeholder="15" /></label>
@@ -247,7 +260,7 @@ function ModuleSettingsForm({ moduleId }: { moduleId: string }) {
   return (
     <div className="flex flex-col gap-4">
       <button onClick={() => setSelectedModule(null)} className="flex items-center gap-1.5 text-xs text-zinc-400 hover:text-zinc-200 transition-colors self-start"><ArrowLeft size={12} /> Back to Global Theme</button>
-      <h2 className="text-sm font-semibold tracking-wide text-zinc-300 uppercase">{label}</h2>
+      <h2 className="text-[10px] font-mono tracking-[0.1em] uppercase text-[#565f89]">{label}</h2>
       <p className="text-[11px] text-zinc-600 leading-relaxed">Configure settings for this module.</p>
       {configFields.map((key) => {
         if (key === 'states') return null;
